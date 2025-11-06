@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="pickpick_primary">#2E7D32</color>
+    <color name="pickpick_on_primary">#FFFFFF</color>
+    <color name="pickpick_primary_container">#A5D6A7</color>
+    <color name="pickpick_on_primary_container">#1B5E20</color>
+    <color name="pickpick_secondary">#4CAF50</color>
+    <color name="pickpick_on_secondary">#FFFFFF</color>
+    <color name="pickpick_secondary_container">#C8E6C9</color>
+    <color name="pickpick_on_secondary_container">#2E7D32</color>
+    <color name="pickpick_tertiary">#FF9800</color>
+    <color name="pickpick_on_tertiary">#FFFFFF</color>
+    <color name="pickpick_tertiary_container">#FFE0B2</color>
+    <color name="pickpick_on_tertiary_container">#E65100</color>
+    <color name="pickpick_error">#D32F2F</color>
+    <color name="pickpick_on_error">#FFFFFF</color>
+    <color name="pickpick_error_container">#FFCDD2</color>
+    <color name="pickpick_on_error_container">#B71C1C</color>
+    <color name="pickpick_outline">#757575</color>
+    <color name="pickpick_background">#F5F5F5</color>
+    <color name="pickpick_on_background">#212121</color>
+    <color name="pickpick_surface">#FFFFFF</color>
+    <color name="pickpick_on_surface">#212121</color>
+    <color name="pickpick_surface_variant">#F5F5F5</color>
+    <color name="pickpick_on_surface_variant">#424242</color>
+    <color name="pickpick_surface_inverse">#212121</color>
+    <color name="pickpick_on_surface_inverse">#FFFFFF</color>
+    <color name="pickpick_primary_inverse">#4CAF50</color>
+</resources>

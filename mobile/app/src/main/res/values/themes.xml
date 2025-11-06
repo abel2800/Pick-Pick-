@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.PickPick" parent="Theme.Material3.DayNight">
+        <item name="colorPrimary">@color/pickpick_primary</item>
+        <item name="colorOnPrimary">@color/pickpick_on_primary</item>
+        <item name="colorPrimaryContainer">@color/pickpick_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/pickpick_on_primary_container</item>
+        <item name="colorSecondary">@color/pickpick_secondary</item>
+        <item name="colorOnSecondary">@color/pickpick_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/pickpick_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/pickpick_on_secondary_container</item>
+        <item name="colorTertiary">@color/pickpick_tertiary</item>
+        <item name="colorOnTertiary">@color/pickpick_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/pickpick_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/pickpick_on_tertiary_container</item>
+        <item name="colorError">@color/pickpick_error</item>
+        <item name="colorOnError">@color/pickpick_on_error</item>
+        <item name="colorErrorContainer">@color/pickpick_error_container</item>
+        <item name="colorOnErrorContainer">@color/pickpick_on_error_container</item>
+        <item name="colorOutline">@color/pickpick_outline</item>
+        <item name="colorOnBackground">@color/pickpick_on_background</item>
+        <item name="colorSurface">@color/pickpick_surface</item>
+        <item name="colorOnSurface">@color/pickpick_on_surface</item>
+        <item name="colorSurfaceVariant">@color/pickpick_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/pickpick_on_surface_variant</item>
+        <item name="colorSurfaceInverse">@color/pickpick_surface_inverse</item>
+        <item name="colorOnSurfaceInverse">@color/pickpick_on_surface_inverse</item>
+        <item name="colorPrimaryInverse">@color/pickpick_primary_inverse</item>
+    </style>
+    
+    <style name="Theme.PickPick.Splash" parent="Theme.PickPick">
+        <item name="android:windowBackground">@color/pickpick_primary</item>
+        <item name="android:statusBarColor">@color/pickpick_primary</item>
+        <item name="android:navigationBarColor">@color/pickpick_primary</item>
+    </style>
+</resources>

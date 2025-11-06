@@ -1,0 +1,96 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model User {
+  id            String    @id @default(cuid())
+  email         String    @unique
+  passwordHash  String
+  fullName      String
+  isDriver      Boolean   @default(false)
+  role          String    @default("CUSTOMER")
+  phone         String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  ridesAsRider  Ride[]    @relation("riderRides")
+  ridesAsDriver Ride[]    @relation("driverRides")
+  profile       Profile?
+  vehicle       Vehicle?
+  driverStatus  String?
+
+  @@map("users")
+}
+
+model Profile {
+  id        String  @id @default(cuid())
+  user      User    @relation(fields: [userId], references: [id])
+  userId    String  @unique
+  avatarUrl String?
+  bio       String?
+  rating    Float   @default(5.0)
+
+  @@map("profiles")
+}
+
+model Vehicle {
+  id         String  @id @default(cuid())
+  driver     User    @relation(fields: [driverId], references: [id])
+  driverId   String  @unique
+  plate      String
+  model      String
+  color      String
+  seats      Int
+  createdAt  DateTime @default(now())
+
+  @@map("vehicles")
+}
+
+model Ride {
+  id            String    @id @default(cuid())
+  rider         User      @relation("riderRides", fields: [riderId], references: [id])
+  riderId       String
+  driver        User?     @relation("driverRides", fields: [driverId], references: [id])
+  driverId      String?
+  status        String @default("REQUESTED")
+  originLat     Float
+  originLng     Float
+  originAddr    String
+  destLat       Float
+  destLng       Float
+  destAddr      String
+  distanceKm    Float?
+  durationSec   Int?
+  fare          Float?
+  requestedAt   DateTime  @default(now())
+  acceptedAt    DateTime?
+  startedAt     DateTime?
+  completedAt   DateTime?
+  cancelledAt   DateTime?
+  payment       Payment?
+
+  @@map("rides")
+}
+
+model Payment {
+  id        String  @id @default(cuid())
+  ride      Ride    @relation(fields: [rideId], references: [id])
+  rideId    String  @unique
+  amount    Float
+  method    String
+  status    String
+  createdAt DateTime @default(now())
+  transactionId String?
+
+  @@map("payments")
+}
+
+// Enums are not supported in SQLite, using strings instead
+// RideStatus: REQUESTED, MATCHED, ACCEPTED, ONGOING, COMPLETED, CANCELLED
+// PaymentMethod: TELEBIRR, CBE, CASH, MOCK
+// PaymentStatus: PENDING, SUCCESS, FAILED
+// DriverStatus: ONLINE, OFFLINE, BUSY
